@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{FULL_NAME}} - CV</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-inner">
+        <a href="#top" class="nav-brand">{{FIRSTNAME}}.{{LASTNAME_LOWER}}</a>
+        <button class="nav-toggle" aria-label="Open menu">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="edit.php?user_id={{UID}}" class="nav-edit">Edit</a></li>
+        </ul>
+    </div>
+</nav>
+
+<a id="top"></a>
+
+<div class="layout">
+
+    <aside class="sidebar" id="profile">
+        <div class="profile-card">
+            {{AVATAR}}
+
+            <h1>{{FIRSTNAME}} {{LASTNAME}}</h1>
+
+            <ul class="contact">
+                <li>
+                    <span class="ico">&#9993;</span>
+                    <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+                </li>
+                {{PHONE_LINE}}
+            </ul>
+
+            <a href="edit.php?user_id={{UID}}" class="btn btn-edit">Edit my resume</a>
+        </div>
+    </aside>
+
+    <main class="content">
+
+        <section id="experience" class="card collapsible open">
+            <header class="card-header">
+                <h2>Experience</h2>
+                <button class="toggle" aria-label="Collapse section">&#9650;</button>
+            </header>
+            <div class="card-body">
+                {{JOBS_BLOCK}}
+            </div>
+        </section>
+
+        <section id="education" class="card collapsible open">
+            <header class="card-header">
+                <h2>Education</h2>
+                <button class="toggle" aria-label="Collapse section">&#9650;</button>
+            </header>
+            <div class="card-body">
+                {{SCHOOLS_BLOCK}}
+            </div>
+        </section>
+
+        <section id="skills" class="card collapsible open">
+            <header class="card-header">
+                <h2>Skills</h2>
+                <button class="toggle" aria-label="Collapse section">&#9650;</button>
+            </header>
+            <div class="card-body">
+                {{SKILLS_BLOCK}}
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Made by {{FIRSTNAME}} &middot; Epitech Web Pool</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

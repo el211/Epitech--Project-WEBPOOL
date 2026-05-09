@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit - {{FIRSTNAME}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="edit-page">
+
+<nav class="navbar">
+    <div class="nav-inner">
+        <a href="view.php?user_id={{UID}}" class="nav-brand">&larr; Back to resume</a>
+        <ul class="nav-links">
+            <li><a href="#profile-edit">Profile</a></li>
+            <li><a href="#exp-edit">Experience</a></li>
+            <li><a href="#edu-edit">Education</a></li>
+            <li><a href="#skill-edit">Skills</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="edit-wrapper">
+
+    <h1>Edit my resume</h1>
+
+    {{FLASH_BLOCK}}
+
+    <section id="profile-edit" class="card">
+        <header class="card-header"><h2>Profile</h2></header>
+        <div class="card-body">
+            <form method="post" class="form-grid">
+                <input type="hidden" name="action" value="update_profile">
+
+                <label>First name
+                    <input type="text" name="firstname" value="{{FIRSTNAME}}" required>
+                </label>
+                <label>Last name
+                    <input type="text" name="lastname" value="{{LASTNAME}}" required>
+                </label>
+                <label>Email
+                    <input type="email" name="email" value="{{EMAIL}}" required>
+                </label>
+                <label>Phone
+                    <input type="text" name="phone" value="{{PHONE}}">
+                </label>
+                <label class="full">Profile picture URL
+                    <input type="text" name="picture" value="{{PICTURE}}" placeholder="https://...">
+                </label>
+
+                <div class="form-actions full">
+                    <button type="submit" class="btn btn-primary">Save profile</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="exp-edit" class="card">
+        <header class="card-header"><h2>Experience</h2></header>
+        <div class="card-body">
+
+            <h3>Add a new experience</h3>
+            <form method="post" class="form-grid">
+                <input type="hidden" name="action" value="add_experience">
+                <label class="full">Title / Company
+                    <input type="text" name="name" required placeholder="Web Dev Intern @ Acme">
+                </label>
+                <label>Start date
+                    <input type="date" name="startdate">
+                </label>
+                <label>End date <small>(empty if ongoing)</small>
+                    <input type="date" name="enddate">
+                </label>
+                <label class="full">Description
+                    <textarea name="description" rows="3"></textarea>
+                </label>
+                <div class="form-actions full">
+                    <button type="submit" class="btn btn-primary">+ Add experience</button>
+                </div>
+            </form>
+
+            <hr>
+
+            <h3>Existing experiences</h3>
+            {{JOBS_FORMS}}
+
+        </div>
+    </section>
+
+    <section id="edu-edit" class="card">
+        <header class="card-header"><h2>Education</h2></header>
+        <div class="card-body">
+
+            <h3>Add a new education</h3>
+            <form method="post" class="form-grid">
+                <input type="hidden" name="action" value="add_education">
+                <label class="full">School / Degree
+                    <input type="text" name="name" required placeholder="Epitech - Bachelor">
+                </label>
+                <label>Start date
+                    <input type="date" name="startdate">
+                </label>
+                <label>End date
+                    <input type="date" name="enddate">
+                </label>
+                <label class="full">Description
+                    <textarea name="description" rows="3"></textarea>
+                </label>
+                <div class="form-actions full">
+                    <button type="submit" class="btn btn-primary">+ Add education</button>
+                </div>
+            </form>
+
+            <hr>
+
+            <h3>Existing educations</h3>
+            {{SCHOOLS_FORMS}}
+
+        </div>
+    </section>
+
+    <section id="skill-edit" class="card">
+        <header class="card-header"><h2>Skills</h2></header>
+        <div class="card-body">
+
+            <h3>Add a new skill</h3>
+            <form method="post" class="form-grid">
+                <input type="hidden" name="action" value="add_skill">
+                <label>Skill
+                    <input type="text" name="name" list="skills-suggestions" required placeholder="ex: PHP">
+                </label>
+                <label>Level
+                    <select name="level">
+                        <option value="Beginner">Beginner</option>
+                        <option value="Proficient">Proficient</option>
+                        <option value="Expert">Expert</option>
+                    </select>
+                </label>
+                <div class="form-actions full">
+                    <button type="submit" class="btn btn-primary">+ Add skill</button>
+                </div>
+            </form>
+
+            <datalist id="skills-suggestions">
+                {{SKILL_HINTS}}
+            </datalist>
+
+            <hr>
+
+            <h3>Existing skills</h3>
+            {{SKILLS_FORMS}}
+
+        </div>
+    </section>
+
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
